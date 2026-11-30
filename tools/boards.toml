@@ -156,6 +156,18 @@ mcuboot_mode = "swap_using_offset"
 label = "mx25r64"
 erase_block_size = 4096
 
+[boards.nrf54l15tag]
+board = "nrf54l15tag/nrf54l15/cpuapp"
+vendor = "nordic"
+# The QSPI NOR footprint is unpopulated, so everything lives in the 1524 KB
+# of internal RRAM, which can't hold two app slots plus a filesystem. Keep
+# the fork's single-app layout (upstream's image-1 is dropped) so the
+# filesystem gets the space instead. Updates go over SWD or UART serial
+# recovery. Pin slot0 at 1 MB: the planner would otherwise split the free
+# RRAM evenly, leaving the app slot smaller than CircuitPython.
+single_app = true
+slot_size = 1024
+
 [boards.nrf54lm20dk]
 board = "nrf54lm20dk/nrf54lm20a/cpuapp"
 vendor = "nordic"
