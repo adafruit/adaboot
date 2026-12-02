@@ -505,9 +505,47 @@ class TestPlanPartitions:
         dev_label, total_size, erase_size, parts, _predefined = result[0]
         assert dev_label == "flash0"
         labels = [p[0] for p in parts]
+        assert labels == ["mcuboot", "image-0", "image-1", "storage", "nvm", "filesystem"]
+
+    def test_internal_only_single_app(self):
+        edt = _make_edt(_internal_flash())
+        _, _, _, parts, _ = plan_partitions(edt, single_app=True)[0]
+        labels = [p[0] for p in parts]
         assert labels == ["mcuboot", "image-0", "storage", "nvm", "filesystem"]
-        # No slot1 when internal-only
-        assert "image-1" not in labels
+
+    def test_internal_only_slot_sizes(self):
+        """slot1 should be slot0 + one erase sector for swap-using-offset."""
+        edt = _make_edt(_internal_flash(erase=4096))
+        _, _, erase_size, parts, _ = plan_partitions(edt)[0]
+        parts = {p[0]: p for p in parts}
+        assert parts["image-1"][3] == parts["image-0"][3] + erase_size
+
+    def test_internal_only_default_split(self):
+        """Without a slot_size pin, the slots and filesystem split the space evenly."""
+        edt = _make_edt(_internal_flash(size=2 * MB, erase=4096))
+        _, _, _, parts, _ = plan_partitions(edt)[0]
+        parts = {p[0]: p for p in parts}
+        slot0 = parts["image-0"][3]
+        assert abs(parts["filesystem"][3] - slot0) <= 2 * 4096
+
+    def test_internal_only_overwrite_only_slot_sizes(self):
+        """Overwrite-only needs no scratch sector: the slots are the same size."""
+        edt = _make_edt(_internal_flash())
+        _, _, _, parts, _ = plan_partitions(edt, overwrite_only=True)[0]
+        parts = {p[0]: p for p in parts}
+        assert parts["image-1"][3] == parts["image-0"][3]
+
+    def test_internal_only_slot_size_pin(self):
+        """nRF54L15 TAG-like: 1524 KB RRAM, 48 KB boot, slot0 pinned at 636 KB."""
+        edt = _make_edt(_internal_flash(size=1524 * KB, erase=4096))
+        _, _, _, parts, _ = plan_partitions(edt, boot_size_kb=48, slot_size_kb=636)[0]
+        parts = {p[0]: (p[2], p[3]) for p in parts}
+        assert parts["mcuboot"] == (0, 48 * KB)
+        assert parts["image-0"] == (48 * KB, 636 * KB)
+        assert parts["image-1"] == (684 * KB, 640 * KB)
+        assert parts["storage"] == (1324 * KB, 32 * KB)
+        assert parts["nvm"] == (1356 * KB, 4 * KB)
+        assert parts["filesystem"] == (1360 * KB, 164 * KB)
 
     def test_internal_only_alignment(self):
         edt = _make_edt(_internal_flash())

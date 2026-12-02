@@ -34,6 +34,7 @@ set(MCUBOOT_LAYOUT_nrf5340bsim "${CMAKE_CURRENT_LIST_DIR}/native/nrf5340bsim.dts
 set(MCUBOOT_LAYOUT_nrf5340dk "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf5340dk.dtsi" CACHE INTERNAL "nrf5340dk partition layout")
 set(MCUBOOT_LAYOUT_nrf54h20dk "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf54h20dk.dtsi" CACHE INTERNAL "nrf54h20dk partition layout")
 set(MCUBOOT_LAYOUT_nrf54l15dk "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf54l15dk.dtsi" CACHE INTERNAL "nrf54l15dk partition layout")
+set(MCUBOOT_LAYOUT_nrf54l15tag "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf54l15tag.dtsi" CACHE INTERNAL "nrf54l15tag partition layout")
 set(MCUBOOT_LAYOUT_nrf54lm20bsim "${CMAKE_CURRENT_LIST_DIR}/native/nrf54lm20bsim.dtsi" CACHE INTERNAL "nrf54lm20bsim partition layout")
 set(MCUBOOT_LAYOUT_nrf54lm20dk "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf54lm20dk.dtsi" CACHE INTERNAL "nrf54lm20dk partition layout")
 set(MCUBOOT_LAYOUT_nrf7002dk "${CMAKE_CURRENT_LIST_DIR}/nordic/nrf7002dk.dtsi" CACHE INTERNAL "nrf7002dk partition layout")
@@ -57,6 +58,7 @@ set(MCUBOOT_LAYOUT_nrf5340bsim_nrf5340_cpuapp "${MCUBOOT_LAYOUT_nrf5340bsim}" CA
 set(MCUBOOT_LAYOUT_nrf5340dk_nrf5340_cpuapp "${MCUBOOT_LAYOUT_nrf5340dk}" CACHE INTERNAL "nrf5340dk_nrf5340_cpuapp partition layout alias for nrf5340dk")
 set(MCUBOOT_LAYOUT_nrf54h20dk_nrf54h20_cpuapp "${MCUBOOT_LAYOUT_nrf54h20dk}" CACHE INTERNAL "nrf54h20dk_nrf54h20_cpuapp partition layout alias for nrf54h20dk")
 set(MCUBOOT_LAYOUT_nrf54l15dk_nrf54l15_cpuapp "${MCUBOOT_LAYOUT_nrf54l15dk}" CACHE INTERNAL "nrf54l15dk_nrf54l15_cpuapp partition layout alias for nrf54l15dk")
+set(MCUBOOT_LAYOUT_nrf54l15tag_nrf54l15_cpuapp "${MCUBOOT_LAYOUT_nrf54l15tag}" CACHE INTERNAL "nrf54l15tag_nrf54l15_cpuapp partition layout alias for nrf54l15tag")
 set(MCUBOOT_LAYOUT_nrf54lm20bsim_nrf54lm20a_cpuapp "${MCUBOOT_LAYOUT_nrf54lm20bsim}" CACHE INTERNAL "nrf54lm20bsim_nrf54lm20a_cpuapp partition layout alias for nrf54lm20bsim")
 set(MCUBOOT_LAYOUT_nrf54lm20dk_nrf54lm20a_cpuapp "${MCUBOOT_LAYOUT_nrf54lm20dk}" CACHE INTERNAL "nrf54lm20dk_nrf54lm20a_cpuapp partition layout alias for nrf54lm20dk")
 set(MCUBOOT_LAYOUT_nrf7002dk_nrf5340_cpuapp "${MCUBOOT_LAYOUT_nrf7002dk}" CACHE INTERNAL "nrf7002dk_nrf5340_cpuapp partition layout alias for nrf7002dk")
@@ -89,6 +91,7 @@ set(MCUBOOT_LAYOUT_BOARDS
     nrf5340dk
     nrf54h20dk
     nrf54l15dk
+    nrf54l15tag
     nrf54lm20bsim
     nrf54lm20dk
     nrf7002dk
@@ -120,6 +123,7 @@ set(MCUBOOT_BOARDS
     nrf5340dk
     nrf54h20dk
     nrf54l15dk
+    nrf54l15tag
     nrf54lm20dk
     nrf7002dk
     nucleo_n657x0_q

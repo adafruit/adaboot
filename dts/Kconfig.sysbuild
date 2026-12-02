@@ -27,6 +27,7 @@ config ADABOOT_BOARD
 	default y if $(BOARD) = "nrf5340dk"
 	default y if $(BOARD) = "nrf54h20dk"
 	default y if $(BOARD) = "nrf54l15dk"
+	default y if $(BOARD) = "nrf54l15tag"
 	default y if $(BOARD) = "nrf54lm20dk"
 	default y if $(BOARD) = "nrf7002dk"
 	default y if $(BOARD) = "nucleo_n657x0_q"
@@ -50,6 +51,7 @@ choice MCUBOOT_MODE
 	default MCUBOOT_MODE_OVERWRITE_ONLY if $(BOARD) = "ek_ra8d1"
 	default MCUBOOT_MODE_SWAP_USING_OFFSET if $(BOARD) = "nrf5340dk"
 	default MCUBOOT_MODE_SWAP_USING_OFFSET if $(BOARD) = "nrf54l15dk"
+	default MCUBOOT_MODE_SWAP_USING_OFFSET if $(BOARD) = "nrf54l15tag"
 	default MCUBOOT_MODE_SWAP_USING_OFFSET if $(BOARD) = "nrf54lm20dk"
 	default MCUBOOT_MODE_SWAP_USING_OFFSET if $(BOARD) = "nrf7002dk"
 	default MCUBOOT_MODE_SINGLE_APP
