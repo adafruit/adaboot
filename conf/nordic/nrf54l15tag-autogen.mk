@@ -7,4 +7,4 @@
 # its flash device. Blocks aimed at partitions on other flash
 # devices are addressed at their natural device offset and must
 # carry the partition-name extension tag instead.
-MCUBOOT_UF2_APP_BASE := 0x20000
+MCUBOOT_UF2_APP_BASE := 0xc000

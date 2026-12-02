@@ -19,31 +19,37 @@
 		boot_partition: partition@0 {
 			compatible = "zephyr,mapped-partition";
 			label = "mcuboot";
-			reg = <0x0 DT_SIZE_K(128)>;
+			reg = <0x0 DT_SIZE_K(48)>;
 		};
 
-		slot0_partition: partition@20000 {
+		slot0_partition: partition@c000 {
 			compatible = "zephyr,mapped-partition";
 			label = "image-0";
-			reg = <0x20000 DT_SIZE_M(1)>;
+			reg = <0xc000 DT_SIZE_K(636)>;
 		};
 
-		storage_partition: partition@120000 {
+		slot1_partition: partition@ab000 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-1";
+			reg = <0xab000 DT_SIZE_K(640)>;
+		};
+
+		storage_partition: partition@14b000 {
 			compatible = "zephyr,mapped-partition";
 			label = "storage";
-			reg = <0x120000 DT_SIZE_K(32)>;
+			reg = <0x14b000 DT_SIZE_K(32)>;
 		};
 
-		nvm_partition: partition@128000 {
+		nvm_partition: partition@153000 {
 			compatible = "zephyr,mapped-partition";
 			label = "nvm";
-			reg = <0x128000 DT_SIZE_K(4)>;
+			reg = <0x153000 DT_SIZE_K(4)>;
 		};
 
-		littlefs_partition: partition@129000 {
+		littlefs_partition: partition@154000 {
 			compatible = "zephyr,mapped-partition";
 			label = "filesystem";
-			reg = <0x129000 DT_SIZE_K(336)>;
+			reg = <0x154000 DT_SIZE_K(164)>;
 		};
 	};
 };

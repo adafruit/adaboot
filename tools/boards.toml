@@ -159,14 +159,15 @@ erase_block_size = 4096
 [boards.nrf54l15tag]
 board = "nrf54l15tag/nrf54l15/cpuapp"
 vendor = "nordic"
-# The QSPI NOR footprint is unpopulated, so everything lives in the 1524 KB
-# of internal RRAM, which can't hold two app slots plus a filesystem. Keep
-# the fork's single-app layout (upstream's image-1 is dropped) so the
-# filesystem gets the space instead. Updates go over SWD or UART serial
-# recovery. Pin slot0 at 1 MB: the planner would otherwise split the free
-# RRAM evenly, leaving the app slot smaller than CircuitPython.
-single_app = true
-slot_size = 1024
+# The QSPI NOR footprint is unpopulated, so the bootloader, both app slots
+# and the filesystem share the 1524 KB of internal RRAM. Slot1 takes
+# BLE-OTA uploads, which the bootloader swaps in. Boot is 48 KB: Adaboot
+# with swap is about 40 KB. Slot0 is pinned at 636 KB, which leaves a
+# 164 KB filesystem; CircuitPython fits by leaving out ulab and some of
+# the display modules.
+mcuboot_mode = "swap_using_offset"
+boot_size = 48
+slot_size = 636
 
 [boards.nrf54lm20dk]
 board = "nrf54lm20dk/nrf54lm20a/cpuapp"
