@@ -1529,8 +1529,8 @@ def plan_partitions(
             place from the external flash, like the external-only topology
             below
     - If internal flash exists with no external flash:
-        Internal: mcuboot + slot0 + storage (32 KB) + filesystem (rest)
-        No slot1 (no OTA update support).
+        Internal: mcuboot + slot0 + slot1 + storage (32 KB) + filesystem
+        (rest). Single-app boards get no slot1 (no OTA update support).
     - If only external flash (XIP, e.g. FlexSPI):
         External: mcuboot + slot0 + slot1 (capped at 2 MB each) + storage
         (32 KB) + nvm + filesystem (rest, kept above 1 MB).
@@ -1732,13 +1732,22 @@ def plan_partitions(
         # NVM is 1 erase page; storage is STORAGE_SIZE.
         storage_size = align_up(STORAGE_SIZE, int_erase)
         nvm_size = int_erase if not data_flash else 0
+        remaining = int_size - boot_size - storage_size - nvm_size
+        # Swap-using-offset needs one extra erase sector in slot1.
+        # Overwrite-only copies slot1 onto slot0 and needs no scratch.
+        slot1_extra = 0 if overwrite_only else int_erase
         if slot_size_kb is not None:
             slot0_size = align_up(slot_size_kb * KB, int_erase)
+        elif secondary_slot:
+            # Split the space about evenly between slot0, slot1 and the
+            # filesystem.
+            slot0_size = align_down((remaining - slot1_extra) // 3, int_erase)
         else:
             # Give slot0 roughly half the remaining space.
-            remaining = int_size - boot_size - storage_size - nvm_size
             slot0_size = align_down(remaining // 2, int_erase)
-        storage_offset = slot0_offset + slot0_size
+        slot1_offset = slot0_offset + slot0_size
+        slot1_size = slot0_size + slot1_extra if secondary_slot else 0
+        storage_offset = slot1_offset + slot1_size
         nvm_offset = storage_offset + storage_size
         fs_offset = nvm_offset + nvm_size
         fs_size = align_down(int_size - fs_offset, int_erase)
@@ -1746,8 +1755,10 @@ def plan_partitions(
         int_parts = [
             ("mcuboot", "boot_partition", 0, boot_size),
             ("image-0", "slot0_partition", slot0_offset, slot0_size),
-            ("storage", "storage_partition", storage_offset, storage_size),
         ]
+        if secondary_slot:
+            int_parts.append(("image-1", "slot1_partition", slot1_offset, slot1_size))
+        int_parts.append(("storage", "storage_partition", storage_offset, storage_size))
         if nvm_size > 0:
             int_parts.append(("nvm", "nvm_partition", nvm_offset, nvm_size))
         int_parts.append(("filesystem", fs_node_label, fs_offset, fs_size))
